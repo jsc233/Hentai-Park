@@ -5,9 +5,7 @@ on:
     - cron: "0 2 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  workflows: write
+
 
 jobs:
   sync:
