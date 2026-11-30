@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:flutter/widgets.dart' show Rect, Size, WidgetsBinding;
 
 import '../core/app_log.dart';
 import '../core/diagnostic_entry.dart';
@@ -11,10 +11,42 @@ import '../core/localization.dart';
 import '../core/settings.dart';
 import 'native_notifications.dart';
 
+typedef SystemBarRegion = ({Rect bounds, Size window, bool left});
+
 /// 移动平台原生能力；平台限制由实际实现和能力声明决定。
 class PlatformBridge {
   static const _channel = MethodChannel('hentai_park/platform');
   static Future<bool> Function()? refreshSubscriptions;
+  static final barRegion = ValueNotifier<SystemBarRegion?>(null);
+
+  static Future<void> watchBarRegion() async {
+    if (!Platform.isIOS) return;
+    _listen();
+    try {
+      _updateBarRegion(await _channel.invokeMethod<Object?>('watchBarRegion'));
+    } on MissingPluginException {
+      barRegion.value = null;
+    }
+  }
+
+  static void _updateBarRegion(Object? value) {
+    if (value is! Map) {
+      barRegion.value = null;
+      return;
+    }
+    double read(String key) => (value[key] as num).toDouble();
+    barRegion.value = (
+      bounds: Rect.fromLTRB(
+        read('left'),
+        read('top'),
+        read('right'),
+        read('bottom'),
+      ),
+      window: Size(read('width'), read('height')),
+      left: value['leftEdge'] == 1,
+    );
+  }
+
   static void Function()? cancelSubscriptionRefresh;
 
   static Future<bool> startVoicePlayback(String id) async {
@@ -232,6 +264,8 @@ class PlatformBridge {
           _wakes.add(null);
         case 'volumeKey':
           _volume.add(call.arguments as int);
+        case 'barRegion':
+          _updateBarRegion(call.arguments);
         case 'notificationTap':
           _taps.add(call.arguments.toString());
         case 'mediaVolume':
@@ -337,6 +371,28 @@ class PlatformBridge {
           : SystemUiMode.edgeToEdge,
       overlays: enabled && keepNavigationBar ? [SystemUiOverlay.bottom] : null,
     );
+  }
+
+  static final _installedSerif = <String>{};
+  static final _pendingSerif = <String, Future<bool>>{};
+
+  static Future<bool> activateNovelSerif(String script) {
+    if (_installedSerif.contains(script)) return Future.value(true);
+    return _pendingSerif.putIfAbsent(script, () async {
+      try {
+        final available =
+            await _channel.invokeMethod<bool>('activateNovelSerif', script) ==
+            true;
+        if (available) _installedSerif.add(script);
+        return available;
+      } on PlatformException {
+        return false;
+      } on MissingPluginException {
+        return false;
+      } finally {
+        final _ = _pendingSerif.remove(script);
+      }
+    });
   }
 
   /// Hides or restores system status/navigation bars for readers without

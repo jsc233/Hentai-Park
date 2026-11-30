@@ -115,7 +115,7 @@ Park.register({
 
 `reverseSearchCategory` 声明反搜用途，与作品 `category` 独立，可选 `general`（通用）、`gallery`（本子）、`anime`（里番）、`jav`（JAV），未声明时归入通用。脚本与官方清单使用相同值。服务选择区按此顺序纵向分组，直接显示各组，不折叠；同组保留站点排序，允许跨组多选。
 
-输入为 `{base64, mimeType: 'image/png'}`，由应用在内存中解码、缩放、可选裁剪并重新编码，大小不超过 1,800,000 字节，不含原文件名或本机路径。用户点击搜索才上传到所选服务，换图、切换服务、取消与销毁会取消请求并丢弃旧结果。图片和查询响应不持久化、不进入诊断日志。
+输入为 `{base64, mimeType: 'image/png'}`，由应用在内存中解码、缩放、可选裁剪并重新编码，大小不超过 1,800,000 字节，不含原文件名或本机路径。用户点击搜索才上传到所选服务，换图、切换服务、取消与销毁会取消请求并丢弃旧结果。插件不得持久化图片或查询响应，也不得将其写入诊断日志。应用内的本机反搜历史按[数据保留规则](DEVELOPMENT.md#播放缓存与反搜历史)处理。
 
 返回最多 1000 条出处候选。应用首次最多解析和显示前 20 条；更多候选可按需提供 `{matches, continuation}`，其中 `matches` 是首批候选，`continuation` 仅保存在当前查询内存中。实现 `reverseSearchMore(continuation)` 后，用户点击“查看全部结果”才解析和返回完整候选。普通列表响应也会先显示前 20 条，展开时才转换剩余候选。上限是传输保护，不按分数筛选或静默截断；未知结构、无效字段及超限必须报错。
 
@@ -155,7 +155,7 @@ return { browser: {
 } };
 ```
 
-应用打开可见浏览器，在初始页面加载完成后创建 multipart 表单，将同一份 PNG 上传到 `uploadUrl`。上传与结果加载保留同一浏览器会话；需要人机验证时由用户在页面内完成。`url`、`uploadUrl`、所有导航与最终页必须为源 `domains` 内无凭据的 HTTPS 地址、使用 443 端口，不授予其他域名权限。插件仅声明条件，不能提供浏览器脚本。
+应用在站点专用浏览器会话中加载初始页面，再创建 multipart 表单，将同一份 PNG 上传到 `uploadUrl`。上传与结果加载保留同一浏览器会话。验证结果通过应用的反搜页面反馈。`url`、`uploadUrl`、所有导航与最终页必须为源 `domains` 内无凭据的 HTTPS 地址、使用 443 端口，不授予其他域名权限。插件仅声明条件，不能提供浏览器脚本。
 
 结果页必须满足 `resultPath` 精确匹配且 `resultQuery` 参数非空，应用在现有会话参数上合并 `resultParams`，等待结果链接或明确无结果文案稳定后返回。`resultParams` 最多 8 项、值最多 256 字符；选择器最长 1024 字符，`emptyText` 最长 256 字符。浏览器返回最多 4 MiB 的 `{url, html}`，由同一插件的 `reverseSearchResult(page)` 解析为上述候选列表；它不会自动导出新能力。解析异常必须报错，不能当作无结果。上传和结果网页在后台处理，所有服务的进度、错误和候选结果统一显示在应用自建的反搜界面；站点验证在后台尝试完成，未完成时在应用内提示重试，不显示原站验证区域。临时网页禁用缓存；Cookie 使用本站分区，清理会话时关闭浏览器，图片与 HTML 不进入应用持久存储或日志。取消、返回及旧结果丢弃规则同普通反搜。
 
@@ -434,7 +434,7 @@ WorkItem 的全部字段，再加：
 ```js
 {
   url, authors: [], description, uploader?, size?, comments?, commentsAvailable?,
-  tags: [{ namespace: 'artist', label: '作者', tags: [{ name, keyword, filters?, count? }] }],
+  tags: [{ namespace: 'artist', label: '作者', tags: [{ name, keyword, filters?, count?, searchTerm? }] }],
   chapters: [{ id, title }] | null,   // null 表示单章
   singleChapterId?,                   // 单章作品需要的章节 ID
   thumbnails?: [url | { url, width, height, offsetX, offsetY }],   // 支持雪碧图
@@ -442,6 +442,8 @@ WorkItem 的全部字段，再加：
   series?: [WorkItem], variants?: [WorkItem],
 }
 ```
+
+仅为已验证支持交集的标签返回完整查询项 `searchTerm`，含原站命名空间和引号。同一详情的这些标签须共用相同的 `filters`。客户端按选择顺序去重并用空格连接，可用详情字段 `tagSearchMaxTerms`、`tagSearchMaxLength` 限制数量与长度。候选返回 `appendable: true` 时可填入完整 `keyword` 和一个空格后继续输入。
 
 - `variants` 只包含原站提供的同源、同作品实际版本链接，各版本必须保留独立 `id`；不得猜测 URL。跨站版本通过 `workCode` 查找，各自保留收藏、进度与下载。
 
