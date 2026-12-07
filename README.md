@@ -109,9 +109,9 @@ https://github.com/user-attachments/assets/165f1524-9084-4437-bebb-fa9e23ebd316
 
 最初是朋友开玩笑说，到处找资源太难了。我就做了个小玩具给朋友玩，没想到大家会对这个项目这么感兴趣。
 
-安卓版其实两周左右就基本做完了。后来想把其他平台的原生版也做完整，结果 Claude 封号，Gemini 三天两头弹出来让我扫码，GPT 随时降智。这三家联手绞杀，我写代码慢了不少，其他几个端也一拖再拖。所以目前还是推荐先用安卓手机版。
+安卓版其实两周左右就基本完成了。后来想扩展到其他平台，结果 claude 封号，gemini 三天两头弹验证，gpt 随时降智。三家联手绞杀，推进速度慢了不少。目前还是推荐先用安卓手机版。
 
-我自己其实很少用这个软件。大家遇到问题欢迎[提 issue](https://github.com/twobirdsfly/Hentai-Park/issues)，愿意搭把手改一改的，也欢迎[提 PR](https://github.com/twobirdsfly/Hentai-Park/pulls)。
+我自己其实很少用这个软件。大家遇到问题欢迎提 [issue](https://github.com/twobirdsfly/Hentai-Park/issues)，也欢迎提 [PR](https://github.com/twobirdsfly/Hentai-Park/pulls) 帮助优化项目。
 
 ---
 
