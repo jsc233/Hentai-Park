@@ -20,13 +20,12 @@
 
 **[下载](https://github.com/twobirdsfly/Hentai-Park/releases/latest)**
 
-HentaiPark 最初只为 Android 手机开发。**目前唯一推荐日常使用的是 Android 手机版。** 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。
+**日常使用推荐 Android 手机版。** 目前仅 Android 手机版的功能、界面显示和交互体验经过实机测试。Windows 和 iOS 版尚未具备 Android 版的全部功能。
 
-- **Android 手机、Android 平板**：均可安装 Android 7.0+ APK，多数设备选 `arm64-v8a`。平板的大屏布局与交互仍在验证中。
-- **iPhone、iPad**：iOS 或 iPadOS 15 及以上可试用，IPA 需签名后安装。
-- **Windows**：按设备选择 x64 或 ARM64 安装程序或便携 ZIP。
-- **macOS**：原生客户端仍在开发，当前发布页暂无 macOS 安装包。
-- **Web**：可[自行部署](clients/web/DEPLOYMENT.md)供一人使用，远程访问需要 HTTPS 和实例凭据。各端之间没有自动同步。
+- **Android 7.0+** — 多数 Android 手机和平板选择 `arm64-v8a`。
+- Windows 提供 x64 和 ARM64 安装程序与便携 ZIP。
+- iOS 支持 iOS 15 及以上系统，IPA 安装前需要签名，功能差异见[平台说明](docs/PLATFORMS.md#ios)。
+- Web 演示版仅供试用，暂不建议作为日常使用的主客户端。可[自行部署](clients/web/DEPLOYMENT.md)，每个实例供一人使用，远程访问需要 HTTPS 和实例凭据。各端没有自动同步。
 
 [平台说明与安装方法](docs/PLATFORMS.md)
 
@@ -104,14 +103,6 @@ https://github.com/user-attachments/assets/165f1524-9084-4437-bebb-fa9e23ebd316
     <img alt="Star 数量随日期变化" src="https://api.star-history.com/svg?repos=twobirdsfly/Hentai-Park&amp;type=Date">
   </picture>
 </a>
-
-## 题外话
-
-起因是朋友开了句玩笑：“找点资源还得到处翻，怎么这么难？”我就做了个小玩具给朋友玩。后来发现这么多人对它感兴趣，说实话，我自己也挺意外。
-
-安卓版前后花了两周左右，基本就做好了。等我开始给其他平台做完整的原生客户端，Claude 把我的号封了，Gemini 三天两头喊我扫码，GPT 的聪明劲儿也说没就没。三家这么一配合，我写代码的速度慢了不少，其他端也一拖再拖。想现在就用得顺手，还是先用 Android 手机版吧。
-
-我自己其实很少用这个软件。你碰到的问题，我可能还真没见过，欢迎[提 Issue](https://github.com/twobirdsfly/Hentai-Park/issues)告诉我。要是有哪处你想顺手改好，也欢迎[提 PR](https://github.com/twobirdsfly/Hentai-Park/pulls)。
 
 ---
 

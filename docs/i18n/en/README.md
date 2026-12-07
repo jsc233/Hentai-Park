@@ -20,13 +20,12 @@
 
 **[Download](https://github.com/twobirdsfly/Hentai-Park/releases/latest)**
 
-HentaiPark started as an app just for Android phones. **The Android phone app is still the only version I recommend for everyday use.** It’s the only one whose layout and interactions I’ve tested and fine-tuned on real devices. The Android tablet experience and every other client are still prototypes.
+**We recommend the Android phone app for everyday use.** Android phones are the only devices on which we’ve tested functionality, interface layout and interactions. Windows and iOS still lack some Android features.
 
-- **Android phones and tablets** can both use the Android 7.0+ APK. Most devices take `arm64-v8a`. The tablet layout and controls are still being tried out.
-- **iPhone and iPad** require iOS or iPadOS 15 or later. Sign the IPA before installing it.
-- **Windows** has x64 and ARM64 installers and portable ZIPs.
-- **macOS** has a native client in development. The current release has no macOS download.
-- **Web** can be [self-hosted](../../../clients/web/DEPLOYMENT.md) for one user. Remote access requires HTTPS and instance credentials. Data doesn’t sync automatically across clients.
+- **Android 7.0+** — Most Android phones and tablets use `arm64-v8a`.
+- For Windows, choose the x64 or ARM64 installer or portable ZIP for your device.
+- iOS requires iOS 15 or later. IPA files must be signed before installation; see [platform differences](PLATFORMS.md#ios).
+- The web version is currently a demo. We don’t recommend it as your primary client for everyday use. You can [host it yourself](../../../clients/web/DEPLOYMENT.md) for one user. Remote access requires HTTPS and an instance credential. Clients do not sync automatically.
 
 [Platforms and installation](PLATFORMS.md)
 
@@ -104,14 +103,6 @@ Use Issues and include the app version, site and steps to reproduce. Redact acco
     <img alt="Stars over time" src="https://api.star-history.com/svg?repos=twobirdsfly/Hentai-Park&amp;type=Date">
   </picture>
 </a>
-
-## How this got started
-
-A friend once joked, “Why do I have to look in five different places just to find something?” So I made a little toy for my friend to play with. I honestly didn’t expect this many other people to take an interest.
-
-The Android app was mostly done in about two weeks. Then I started on full native clients for the other platforms. Claude banned my account, Gemini kept asking me to scan yet another QR code, and GPT could lose its train of thought halfway through a perfectly good afternoon. Between the three of them, I got a lot less coding done, and the native clients kept slipping. For now, I’d stick with the Android phone app.
-
-I actually don’t use the app much myself, so you may well be the first to spot a problem. Please [open an issue](https://github.com/twobirdsfly/Hentai-Park/issues) if you do. If there’s something you’d like to improve yourself, [pull requests](https://github.com/twobirdsfly/Hentai-Park/pulls) are welcome too.
 
 ---
 
