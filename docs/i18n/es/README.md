@@ -109,9 +109,9 @@ Usa Issues e indica versión, sitio y pasos. Oculta cuentas, cookies, tokens, co
 
 Un amigo comentó en broma que era un lío tener que buscar las cosas en tantos sitios. Le hice un juguetito para que se entretuviera. No esperaba que le interesara a tanta gente.
 
-La versión de Android estaba casi lista en unas dos semanas. Luego quise terminar las versiones nativas de las demás plataformas. Claude me bloqueó la cuenta, Gemini me pedía escanear un QR cada dos por tres y a GPT a ratos había que explicárselo todo de nuevo. Con todo eso el proyecto empezó a avanzar bastante más despacio y las otras versiones se han ido retrasando. De momento recomiendo usar la de teléfonos Android.
+La versión de Android estaba casi lista en unas dos semanas. Luego quise terminar las versiones nativas de las demás plataformas. Claude me bloqueó la cuenta, Gemini me pedía escanear un QR cada dos por tres y a GPT a ratos había que explicárselo todo de nuevo. Entre los tres me cundía bastante menos y las otras versiones se han ido retrasando. De momento recomiendo usar la de teléfonos Android.
 
-La verdad es que yo uso poco la aplicación. Si os encontráis algún fallo, podéis abrir un [issue](https://github.com/twobirdsfly/Hentai-Park/issues). Y si os animáis a arreglar algo, también se agradecen los [PR](https://github.com/twobirdsfly/Hentai-Park/pulls).
+La verdad es que yo uso poco la aplicación. Si os encontráis algún fallo, podéis [abrir un issue](https://github.com/twobirdsfly/Hentai-Park/issues). Y si os animáis a arreglar algo, también se agradecen los [PR](https://github.com/twobirdsfly/Hentai-Park/pulls).
 
 ---
 
