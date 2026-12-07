@@ -109,9 +109,9 @@ Use Issues and include the app version, site and steps to reproduce. Redact acco
 
 A friend joked about how hard it was to find stuff when it was all over the place. I made a little toy for them to play with. I didn’t expect so many other people to be interested.
 
-The Android app was mostly done in about two weeks. Then I tried to get the native versions for the other platforms finished. Claude banned my account, Gemini kept making me scan QR codes, and GPT would forget how to do its job at random. Between the three of them I got a lot less done, and the other versions kept slipping. For now I’d use the Android phone app.
+The Android app was mostly done in about two weeks. Then I wanted to bring it to other platforms. That’s when claude banned my account, gemini kept asking me to verify it was me, and gpt could get dumber at any moment. Between the three of them, progress slowed down quite a bit, and the other versions kept slipping. For now, I’d still recommend the Android phone app.
 
-I don’t use the app much myself. If you run into a problem, please [open an issue](https://github.com/twobirdsfly/Hentai-Park/issues). If you’d like to help fix something, [PRs](https://github.com/twobirdsfly/Hentai-Park/pulls) are welcome too.
+I don’t use the app much myself. If you run into a problem, please open an [issue](https://github.com/twobirdsfly/Hentai-Park/issues). [PRs](https://github.com/twobirdsfly/Hentai-Park/pulls) to improve the project are welcome too.
 
 ---
 
